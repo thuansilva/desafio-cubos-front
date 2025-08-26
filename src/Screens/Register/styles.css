@@ -1,0 +1,160 @@
+/* Reset básico */
+/* *,
+*::before,
+*::after {
+  box-sizing: border-box;
+} */
+/* 
+body {
+  margin: 0;
+  font-family: sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #111827;
+  color: #ffffff;
+  overflow-x: hidden;
+} */
+
+/* Container principal da página */
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Overlay escuro sobre a imagem de fundo */
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Layout principal */
+.layout-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Conteúdo Principal */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 28rem; /* 448px */
+  background-color: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(4px);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #374151;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d1d5db;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.5);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding-right: 10px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  color: white;
+  background-color: #9333ea;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.submit-button:hover {
+  background-color: #7e22ce;
+}
+
+.submit-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.5);
+}
+
+/* Rodapé */
+.footer {
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.footer-content {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.footer-highlight {
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+/* Responsividade */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .footer-content {
+    font-size: 0.875rem;
+  }
+  .login-form-container {
+    padding: 2rem;
+  }
+  .submit-button {
+    width: auto;
+  }
+}

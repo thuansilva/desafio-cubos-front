@@ -1,0 +1,307 @@
+/* Estilos Globais e Reset Básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #111827;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 1180px; /* Limita a 5 colunas no máximo */
+}
+
+/* --- ESTILOS COMPARTILHADOS (HEADER, FOOTER) --- */
+.header {
+  width: 100%;
+  padding: 1rem 0;
+  background-color: #111827;
+  border-bottom: 1px solid #374151;
+}
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.logo-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.actions-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logout-button {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #9333ea;
+  border: none;
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+.logout-button:hover {
+  background-color: #7e22ce;
+}
+.footer {
+  width: 100%;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  background-color: transparent;
+}
+.footer-highlight {
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+/* --- ESTILOS DA PÁGINA DE LISTAGEM DE FILMES --- */
+.movie-list-page {
+  min-height: 100vh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Mantém o fundo fixo ao rolar */
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: end; /* Centraliza o grupo de pesquisa/filtros */
+  align-items: center;
+  margin: 2rem 0;
+  /* margin-right: 22%; */
+}
+
+.search-input {
+  width: 50%; /* Define a largura do input */
+  max-width: 500px; /* Define uma largura máxima para telas grandes */
+  height: 42px;
+  padding: 0.75rem 1rem;
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 0.5rem 0 0 0.5rem;
+  color: white;
+  font-size: 1rem;
+  border-right: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+.search-input::placeholder {
+  color: #a1a1aa;
+}
+.search-input:focus {
+  outline: none;
+  border-color: #a855f7;
+}
+
+.filter-buttons {
+  display: flex;
+}
+
+.filter-button,
+.add-movie-button {
+  height: 42px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-button {
+  background-color: #3f3f46;
+  color: white;
+  border-radius: 0;
+  border-top: 1px solid #3f3f46;
+  border-bottom: 1px solid #3f3f46;
+}
+.filter-button:hover {
+  background-color: #52525b;
+}
+
+.add-movie-button {
+  background-color: #9333ea;
+  color: white;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.add-movie-button:hover {
+  background-color: #7e22ce;
+}
+
+/* Container transparente para os filmes */
+.main-movies {
+  flex-grow: 1;
+  background-color: rgba(24, 24, 27, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  border: 1px solid #3f3f46;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.movie-card {
+  position: relative;
+  background-color: #27272a;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+}
+
+.movie-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.movie-card:hover::after {
+  opacity: 1;
+}
+
+.movie-poster {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.movie-rating-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  z-index: 2;
+}
+
+.movie-card:hover .movie-rating-circle {
+  opacity: 1;
+  visibility: visible;
+}
+
+.rating-svg {
+  transform: rotate(-90deg);
+}
+
+.rating-circle-bg,
+.rating-circle-progress {
+  fill: none;
+}
+
+.rating-circle-bg {
+  stroke: #404040;
+}
+
+.rating-circle-progress {
+  stroke: #facc15;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.movie-rating-text {
+  font-size: 1.125rem;
+  font-weight: bold;
+  fill: #ffffff;
+  dominant-baseline: middle;
+  text-anchor: middle;
+  transform-origin: center;
+  transform: rotate(90deg);
+}
+
+.movie-info {
+  padding: 1rem;
+}
+
+.movie-title {
+  font-size: 0.875rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 2rem; /* Adiciona espaço acima da paginação */
+}
+
+.pagination-arrow,
+.pagination-number {
+  border: 1px solid #3f3f46;
+  background-color: #27272a;
+  color: white;
+  border-radius: 0.5rem;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.pagination-arrow:hover,
+.pagination-number:hover {
+  background-color: #3f3f46;
+}
+.pagination-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pagination-number.active {
+  background-color: #9333ea;
+  border-color: #9333ea;
+  font-weight: bold;
+}
+
+/* Media Queries */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
