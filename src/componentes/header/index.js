@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import "./styles.css";
+import { AuthContext } from "../../Context/AuthProvider";
 
 const LogoIcon = () => (
   <svg
@@ -40,6 +42,13 @@ const SunIcon = ({ className }) => (
 );
 
 export default function Header() {
+  const { logout } = useContext(AuthContext); // pega a função de logout
+  // const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout(); // remove token do contexto e localStorage
+  };
+
   return (
     <header className="header">
       <div className="header-container">
@@ -52,7 +61,9 @@ export default function Header() {
           <button className="header-theme-button">
             <SunIcon className="header-sun-icon" />
           </button>
-          <button className="header-logout-button">Logout</button>
+          <button className="header-logout-button" onClick={handleLogout}>
+            Logout
+          </button>
         </div>
       </div>
     </header>

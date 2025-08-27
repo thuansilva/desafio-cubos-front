@@ -162,8 +162,6 @@ const Pagination = () => (
   </nav>
 );
 
-// --- Componente Principal da Página ---
-
 export default function MovieList() {
   return (
     <div

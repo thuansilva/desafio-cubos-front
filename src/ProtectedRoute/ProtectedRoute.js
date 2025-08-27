@@ -6,9 +6,8 @@ export default function ProtectedRoute({ children }) {
   const { token } = useContext(AuthContext);
 
   if (!token) {
-    // Redireciona automaticamente para login
     return <Navigate to="/" replace />;
   }
 
-  return children; // Renderiza o componente protegido
+  return children;
 }
